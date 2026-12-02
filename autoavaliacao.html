@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoavaliação | Perene &amp; Travessia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#133326}
+button.pa-opt{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;min-height:56px;padding:10px 18px;border-radius:8px;border:1px solid rgba(246,244,238,0.28);background:#1E4D3B;color:#F6F4EE;font-family:'Manrope',Arial,sans-serif;font-size:18px;cursor:pointer}
+button.pa-opt:hover{border-color:#D9A441;background:#2A6150}
+button.pa-opt:focus-visible{outline:2px solid #D9A441;outline-offset:3px}
+button.pa-back{all:unset;cursor:pointer;font-family:'Manrope',Arial,sans-serif;font-size:14px;color:#DCE8E0;padding:12px 4px;min-height:24px}
+button.pa-back:hover{color:#D9A441}
+button.pa-back:focus-visible{outline:2px solid #D9A441;outline-offset:2px}
+a.pa-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:6px;background:#D9A441;color:#1E4D3B;text-decoration:none;font-family:'Manrope',Arial,sans-serif;font-size:15px;font-weight:700}
+a.pa-btn:hover{background:#E8B955}
+a.pa-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:6px;border:1px solid rgba(246,244,238,0.45);color:#F6F4EE;text-decoration:none;font-family:'Manrope',Arial,sans-serif;font-size:15px;font-weight:600}
+a.pa-ghost:hover{border-color:#D9A441;color:#D9A441}
+
+.fadein{animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T69D328Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#133326;color:#F6F4EE;font-family:'Manrope',Arial,sans-serif">
+<header style="padding:24px 32px 0;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<a href="index.html" style="text-decoration:none;font-family:'Libre Baskerville',Georgia,serif;font-size:22px;color:#F6F4EE">Perene <span style="color:#D9A441">&amp;</span> Travessia</a>
+<button class="pa-back" id="back" type="button">Voltar</button>
+</div>
+<div style="height:3px;background:rgba(246,244,238,0.15);border-radius:2px"><div id="bar" style="height:3px;background:#D9A441;border-radius:2px;width:0%;transition:width .3s"></div></div>
+</header>
+<main style="flex:1;display:flex;align-items:center;justify-content:center;padding:48px 32px">
+<div id="root" style="width:100%;max-width:760px;display:flex;flex-direction:column;gap:36px"></div>
+</main>
+</div>
+<script>
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LBL='margin:0;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#D9A441;font-weight:600';
+var H1F="margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;color:#F6F4EE;";
+var LETTER='flex:0 0 28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #D9A441;border-radius:4px;color:#D9A441;font-size:13px;font-weight:700';
+
+var BASES=[
+ {name:'Rumo',q:'Para onde queremos levar a empresa?'},
+ {name:'Pacto',q:'Quem decide o quê, e como a família convive com a empresa?'},
+ {name:'Prumo',q:'A empresa roda sem mim?'},
+ {name:'Lastro',q:'O lucro é claro e o dinheiro da família está separado do da empresa?'},
+ {name:'Mercado',q:'A empresa sabe trazer clientes e tem receita previsível?'},
+ {name:'Legado',q:'Quem assume e quando, ou como entregamos a empresa bem?'}
+];
+var QS=[
+ {b:0,q:'Você sabe, por escrito, o que quer para a empresa e para você nos próximos cinco anos?'},
+ {b:0,q:'Você já decidiu, ao menos para si, se prefere passar a empresa para a família ou vendê-la?'},
+ {b:1,q:'Sua família e seus sócios têm regras combinadas sobre quem entra, quem sai e quem decide?'},
+ {b:1,q:'Um desacordo grave entre sócios ou familiares teria um caminho combinado para ser resolvido?'},
+ {b:2,q:'A empresa passa 30 dias sem você sem que as decisões importantes parem?'},
+ {b:2,q:'Os clientes e as pessoas-chave ficariam com a empresa se você se afastasse?'},
+ {b:3,q:'O dinheiro da família e o da empresa estão separados?'},
+ {b:3,q:'Você sabe quanto a empresa realmente rende, depois de todos os custos e da sua retirada?'},
+ {b:4,q:'A empresa ganha clientes novos e tem receita que se repete sem depender de você?'},
+ {b:5,q:'Existe alguém preparado para assumir a sua função, ou a empresa já estaria pronta para o olhar de um comprador?'}
+];
+var LABELS=['Sim','Em parte','Não'],POINTS=[2,1,0],N=QS.length;
+var st={step:-1,ans:[]},root=document.getElementById('root'),bar=document.getElementById('bar');
+function render(){
+  var step=st.step,h='';
+  bar.style.width=Math.round(Math.max(step,0)/N*100)+'%';
+  if(step<0){
+    root.innerHTML='<div class="fadein" style="display:flex;flex-direction:column;gap:24px;align-items:flex-start"><p style="'+LBL+'">Autoavaliação</p><h1 style="'+H1F+'font-size:clamp(32px,5.5vw,48px);line-height:1.1">Onde a sua empresa está, <span style="color:#D9A441">hoje.</span></h1><p style="margin:0;font-size:18px;line-height:1.6;color:#DCE8E0;max-width:620px">Dez perguntas, uma por tela, cinco minutos. No fim, você vê a base que mais pede atenção. É uma conversa de bolso, não um diagnóstico, e ninguém recebe as suas respostas.</p><button class="pa-opt" id="start" type="button" style="width:auto;background:#D9A441;color:#1E4D3B;font-weight:700;font-size:15px;min-height:48px;padding:0 28px;border-color:#D9A441">Começar</button></div>';
+    document.getElementById('start').onclick=function(){st={step:0,ans:[]};render()};
+  }else if(step<N){
+    var c=QS[step];
+    h='<div class="fadein" style="display:flex;flex-direction:column;gap:28px"><p style="'+LBL+'">'+(step+1)+' de '+N+' · '+BASES[c.b].name+'</p><h1 style="'+H1F+'font-size:clamp(26px,4.6vw,38px);line-height:1.18">'+esc(c.q)+'</h1><div style="display:flex;flex-direction:column;gap:10px">';
+    LABELS.forEach(function(l,i){h+='<button class="pa-opt" type="button" data-i="'+i+'"><span style="'+LETTER+'">'+String.fromCharCode(65+i)+'</span><span>'+l+'</span></button>'});
+    h+='</div></div>';root.innerHTML=h;
+    root.querySelectorAll('.pa-opt').forEach(function(b){b.onclick=function(){st.ans[step]=POINTS[+b.dataset.i];st.step=step+1;render()}});
+  }else{
+    var tot=BASES.map(function(){return {got:0,max:0}});
+    QS.forEach(function(it,i){tot[it.b].max+=2;if(st.ans[i]!==undefined)tot[it.b].got+=st.ans[i]});
+    var score=tot.reduce(function(a,t){return a+t.got},0),weak=0;
+    tot.forEach(function(t,i){if(t.got/t.max<tot[weak].got/tot[weak].max)weak=i});
+    var bt='Hoje a empresa depende muito de você.',bx='Isso não é defeito: foi assim que ela cresceu. Mas é o ponto que mais limita a escolha do que vem depois. Vale conversar antes de a decisão chegar de fora.';
+    if(score>=15){bt='A base é boa. Falta escolher o caminho.';bx='Com a empresa organizada, a escolha entre passar para a família e vender fica mais livre. A conversa serve para comparar as duas saídas com os mesmos números.'}
+    else if(score>=9){bt='Há partes no lugar, e faltam decisões.';bx='Você já construiu parte da base. O que costuma faltar é combinar o que ainda está só na cabeça do dono.'}
+    h='<div class="fadein" style="display:flex;flex-direction:column;gap:28px"><p style="'+LBL+'">'+score+' de 20 pontos</p><h1 style="'+H1F+'font-size:clamp(28px,5vw,42px);line-height:1.12">'+bt+'</h1><p style="margin:0;font-size:18px;line-height:1.6;color:#DCE8E0">'+bx+'</p><div style="display:flex;flex-direction:column;gap:12px;background:#1E4D3B;border:1px solid rgba(217,164,65,0.3);border-radius:12px;padding:24px 28px">';
+    BASES.forEach(function(b,i){h+='<div style="display:flex;align-items:center;gap:16px"><span style="flex:0 0 96px;font-family:\'Libre Baskerville\',Georgia,serif;font-size:20px;color:#F6F4EE">'+b.name+'</span><div style="flex:1;height:10px;background:rgba(246,244,238,0.15);border-radius:5px"><div style="height:10px;border-radius:5px;background:'+(i===weak?'#E8B955':'#D9A441')+';width:'+Math.round(tot[i].got/tot[i].max*100)+'%"></div></div><span style="flex:0 0 52px;text-align:right;font-size:14px;color:#DCE8E0">'+tot[i].got+' de '+tot[i].max+'</span></div>'});
+    h+='</div><p style="margin:0;font-size:17px;line-height:1.55;color:#F6F4EE"><b>A base que mais pede atenção: '+BASES[weak].name+'.</b> <span style="color:#DCE8E0">A pergunta dessa base: '+BASES[weak].q+'</span></p><div style="display:flex;flex-wrap:wrap;gap:16px"><a class="pa-btn" href="diagnostico.html">Quero conversar</a><a class="pa-ghost" href="index.html">Voltar à página</a></div></div>';
+    root.innerHTML=h;
+  }
+}
+document.getElementById('back').onclick=function(){
+  if(st.step<0){location.href='index.html';return}
+  st.step=Math.max(st.step-1,-1);render();
+};
+render();
+
+</script>
+</body>
+</html>
