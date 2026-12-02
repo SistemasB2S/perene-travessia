@@ -24,3 +24,8 @@ Site estático sem build ou dependências:
 - Build command: vazio
 - Output directory: raiz do repositório
 - Production domain: `perenetravessia.com.br`
+
+
+## Publicação
+
+A branch `main` é a fonte do projeto conectado à Vercel. Atualizações nela acionam deploys automáticos.
